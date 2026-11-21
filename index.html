@@ -501,7 +501,8 @@
     .links a{font-size:13px;padding:10px 0}
 
     /* works view */
-    .wk-x{width:34px;height:24px}
+    .wk-x{left:7px;width:26px;height:19px}
+    .wk-info{touch-action:none}
     .wk-ft b{box-shadow:2px 2px 0 var(--yellow)}
 
     /* about view: dựng lại thành các khối xếp dọc (xem script ABOUT) */
@@ -516,7 +517,7 @@
     .ct-m-hd{padding:28px 20px 24px;border-bottom:2px solid var(--yellow)}
     .ct-m-hd h1{font:400 23px/1.3 Orbitron,sans-serif;margin:0 0 12px}
     .ct-m-hd p{font:500 13px/1.5 Montserrat,sans-serif;color:var(--yellow)}
-    .ct-m-intro{padding:20px;font:400 13px/1.65 Montserrat,sans-serif;color:rgba(255,255,255,.6);border-bottom:2px solid var(--yellow)}
+    .ct-m-intro{padding:20px;font:400 13px/1.65 Montserrat,sans-serif;color:#fff;border-bottom:2px solid var(--yellow)}
     .ct-m-form{padding:26px 20px 30px;border-bottom:2px solid var(--yellow)}
     .ct-m-form h2{font:400 22px/1.2 Orbitron,sans-serif;margin:0 0 24px}
     .ct-m-sec{padding:0 0 20px;margin:0 0 22px;border-bottom:1px solid var(--yellow)}
@@ -1494,6 +1495,11 @@
   let ty0=null;
   $('wkScroll').addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
   $('wkScroll').addEventListener('touchmove',e=>{ if(ty0!==null && ty0-e.touches[0].clientY>24) minimize(); },{passive:true});
+  let iy0=null;
+  $('wkInfo').addEventListener('touchstart',e=>{iy0=e.touches[0].clientY},{passive:true});
+  $('wkInfo').addEventListener('touchmove',e=>{ if(iy0!==null && Math.abs(iy0-e.touches[0].clientY)>24 && !detail.classList.contains('min')){ iy0=null; minimize(); } },{passive:true});
+  $('wkInfo').addEventListener('touchend',()=>{iy0=null},{passive:true});
+  $('wkInfo').addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>4 && !detail.classList.contains('min')) minimize(); },{passive:true});
   $('wkInfo').addEventListener('click',e=>{ if(detail.classList.contains('min')) expand(); });
   $('wkX').addEventListener('click',e=>{ e.stopPropagation(); backToList(); });
   $('wkStrip').addEventListener('click',e=>{ if(detail.classList.contains('min') && !e.target.closest('.wk-x')) expand(); });
