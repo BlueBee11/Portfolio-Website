@@ -454,12 +454,16 @@
     color:var(--yellow);letter-spacing:0;transition:opacity .35s}
   .ld.up b{opacity:0}
   html.ld-on,html.ld-on body{overflow:hidden}
+  .footer .corner,.ab-foot .corner{display:none}
 
   /* =====================================================================
      MOBILE (≤ 820px) — tối ưu cho điện thoại
      ===================================================================== */
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ab-m,.ct-m{display:none}
+  .wk-scroll .wk-foot{margin-left:calc(-1 * (var(--gx) + var(--pl)));width:100vw;height:calc(100vh - var(--gy));
+    transition:margin-left .75s cubic-bezier(.65,0,.2,1)}
+  .wk-detail.noanim .wk-foot{transition:none!important}
   @media(max-width:820px){
     :root{--gx:40px;--gy:56px}
     *{-webkit-tap-highlight-color:transparent}
@@ -501,6 +505,7 @@
     .links a{font-size:13px;padding:10px 0}
 
     /* works view */
+    .wk-scroll .wk-foot{height:auto;min-height:calc(100vh - var(--gy));min-height:calc(100svh - var(--gy))}
     .wk-x{left:7px;width:26px;height:19px}
     .wk-info{touch-action:none}
     .wk-ft b{box-shadow:2px 2px 0 var(--yellow)}
@@ -1477,6 +1482,7 @@
       else { html+=`<div class="wk-row">${pic(k)}${pic(k+1)}</div>`; k+=2; }
     } }
     $('wkScroll').innerHTML=html;
+    { const f=document.querySelector('.footer'); if(f){ const c=f.cloneNode(true); c.removeAttribute('id'); c.classList.add('wk-foot'); $('wkScroll').appendChild(c); } }
     const d=$('wkDetail'), B=document.body; clearTimeout(introT);
     d.classList.add('noanim','min','intro'); B.classList.add('wk-noanim','wk-min','wk-det');      // đặt sẵn ở trạng thái thu gọn, không animation
     $('wkScroll').scrollTop=0; $('wkFull').scrollTop=0; void d.offsetWidth;
@@ -2685,7 +2691,7 @@
             </g>
           </g>
         </g>
-        <g>
+        <g style="display:none">
           <polygon class="ct-c5" points="1869.16 2062.15 1869.16 2084.22 1869.14 2084.22 1826.5 2126.87 1826.5 2126.89 1741.16 2126.89 1741.16 2126.49 1762.29 2105.34 1770.91 2096.74 1813.98 2096.74 1826.5 2084.22 1848.56 2062.15 1869.16 2062.15"/>
           <polygon class="ct-c2" points="1818.82 1989.91 1818.82 2019.65 1789.08 2049.39 1789.08 2019.65 1759.34 2019.65 1765.44 2013.54 1789.08 1989.91 1818.82 1989.91"/>
           <polygon class="ct-c2" points="1878.3 1989.91 1878.3 2019.65 1874.26 2023.69 1848.56 2049.39 1848.56 2019.65 1818.82 2019.65 1848.56 1989.91 1878.3 1989.91"/>
